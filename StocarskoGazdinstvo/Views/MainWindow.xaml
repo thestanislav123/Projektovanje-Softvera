@@ -1,0 +1,211 @@
+<Window x:Class="StocarskoGazdinstvo.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:StocarskoGazdinstvo.ViewModels"
+        xmlns:adminV="clr-namespace:StocarskoGazdinstvo.Views.Admin"
+        xmlns:pcelarV="clr-namespace:StocarskoGazdinstvo.Views.Pcelar"
+        xmlns:tehV="clr-namespace:StocarskoGazdinstvo.Views.Tehnolog"
+        xmlns:prodV="clr-namespace:StocarskoGazdinstvo.Views.Prodavac"
+        xmlns:vozV="clr-namespace:StocarskoGazdinstvo.Views.Vozac"
+        xmlns:adminVM="clr-namespace:StocarskoGazdinstvo.ViewModels.Admin"
+        xmlns:pcelarVM="clr-namespace:StocarskoGazdinstvo.ViewModels.Pcelar"
+        xmlns:tehVM="clr-namespace:StocarskoGazdinstvo.ViewModels.Tehnolog"
+        xmlns:prodVM="clr-namespace:StocarskoGazdinstvo.ViewModels.Prodavac"
+        xmlns:vozVM="clr-namespace:StocarskoGazdinstvo.ViewModels.Vozac"
+        xmlns:helpV="clr-namespace:StocarskoGazdinstvo.Views"
+        Title="Stočarsko Gazdinstvo"
+        Height="700" Width="1100"
+        WindowStartupLocation="CenterScreen"
+        Icon="pack://application:,,,/Resources/logo.ico"
+        Background="{StaticResource BackgroundBrush}">
+
+    <Window.DataContext>
+        <vm:MainViewModel/>
+    </Window.DataContext>
+
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type adminVM:KorisniciViewModel}">
+            <adminV:KorisniciView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type adminVM:FinansijeViewModel}">
+            <adminV:FinansijeView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type adminVM:ZahteviAdminViewModel}">
+            <adminV:ZahteviAdminView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type pcelarVM:KosniceViewModel}">
+            <pcelarV:KosniceView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type pcelarVM:BerbaViewModel}">
+            <pcelarV:BerbaView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type pcelarVM:SelidbaViewModel}">
+            <pcelarV:SelidbaView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type tehVM:KontrolaViewModel}">
+            <tehV:KontrolaView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type prodVM:RadnjaViewModel}">
+            <prodV:RadnjaView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type prodVM:ZahteviViewModel}">
+            <prodV:ZahteviView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vozVM:IsporukeViewModel}">
+            <vozV:IsporukeView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vozVM:VozilaViewModel}">
+            <vozV:VozilaView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:HelpViewModel}">
+            <helpV:HelpView/>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        
+        <Border Grid.Column="0">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#3D2B00" Offset="0"/>
+                    <GradientStop Color="#2A1D00" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <DockPanel>
+
+                
+                <Border DockPanel.Dock="Top" Padding="16,18,16,16"
+                        BorderBrush="#55F4A261" BorderThickness="0,0,0,1">
+                    <StackPanel>
+                        <Image Source="pack://application:,,,/Resources/logo.png"
+                               Width="52" Height="52"
+                               HorizontalAlignment="Left"
+                               Margin="0,0,0,8"
+                               RenderOptions.BitmapScalingMode="HighQuality"/>
+                        <TextBlock Text="Gazdinstvo" FontSize="17" FontWeight="Bold"
+                                   Foreground="#FFD966" Margin="0,0,0,2"/>
+                        <TextBlock Text="{Binding WelcomeText}" FontSize="11"
+                                   Foreground="#F0D080" TextWrapping="Wrap"/>
+                        <Border Background="#E6A817" CornerRadius="3"
+                                Padding="7,2" HorizontalAlignment="Left" Margin="0,6,0,0">
+                            
+                            <TextBlock Text="{Binding RoleText}" FontSize="10" FontWeight="Bold"
+                                       Foreground="#2D2000"/>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                
+                <Border DockPanel.Dock="Bottom" Padding="10,6" BorderBrush="#33F4A261" BorderThickness="0,1,0,0">
+                    <Button Style="{StaticResource NavButton}"
+                            Command="{Binding NavigateCommand}" CommandParameter="Help"
+                            HorizontalAlignment="Stretch">
+                        <TextBlock Text="❓  Pomoć" Foreground="White" FontSize="13" FontFamily="Segoe UI"/>
+                    </Button>
+                </Border>
+
+                
+                <Border DockPanel.Dock="Bottom" Padding="10,10">
+                    <Button Style="{StaticResource NavButton}"
+                            Command="{Binding LogoutCommand}" HorizontalAlignment="Stretch">
+                    <TextBlock Text="⬅  Odjavi se" Foreground="White" FontSize="13"
+                               FontFamily="Segoe UI"/>
+                </Button>
+                </Border>
+
+                
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="10,8">
+
+                        
+                        <StackPanel Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock Text="ADMINISTRACIJA" FontSize="10" FontWeight="Bold"
+                                       Foreground="#FFD966" Margin="16,8,0,2"/>
+                            <Button Style="{StaticResource NavButton}"
+                                    Command="{Binding NavigateCommand}" CommandParameter="Korisnici">
+                                <TextBlock Text="👥  Korisnici" Foreground="White" FontSize="13"
+                                           FontFamily="Segoe UI"/>
+                            </Button>
+                            <Button Style="{StaticResource NavButton}"
+                                    Command="{Binding NavigateCommand}" CommandParameter="Finansije">
+                                <TextBlock Text="💰  Finansije" Foreground="White" FontSize="13"
+                                           FontFamily="Segoe UI"/>
+                            </Button>
+                            <Button Style="{StaticResource NavButton}"
+                                    Command="{Binding NavigateCommand}" CommandParameter="ZahteviAdmin">
+                                <TextBlock Text="📦  Zahtevi robe" Foreground="White" FontSize="13"
+                                           FontFamily="Segoe UI"/>
+                            </Button>
+                        </StackPanel>
+
+                        
+                        <StackPanel Visibility="{Binding IsPcelar, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock Text="PCELARSTVO" FontSize="10" FontWeight="Bold"
+                                       Foreground="#FFD966" Margin="16,8,0,2"/>
+                            <Button Style="{StaticResource NavButton}"
+                                    Command="{Binding NavigateCommand}" CommandParameter="Kosnice">
+                                <TextBlock Text="🏠  Košnice" Foreground="White" FontSize="13" FontFamily="Segoe UI"/>
+                            </Button>
+                            <Button Style="{StaticResource NavButton}"
+                                    Command="{Binding NavigateCommand}" CommandParameter="Berba">
+                                <TextBlock Text="🍯  Berba meda" Foreground="White" FontSize="13" FontFamily="Segoe UI"/>
+                            </Button>
+                            <Button Style="{StaticResource NavButton}"
+                                    Command="{Binding NavigateCommand}" CommandParameter="Selidba">
+                                <TextBlock Text="📍  Lokacija košnica" Foreground="White" FontSize="13" FontFamily="Segoe UI"/>
+                            </Button>
+                        </StackPanel>
+
+                        
+                        <StackPanel Visibility="{Binding IsTechnolog, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock Text="KVALITET" FontSize="10" FontWeight="Bold"
+                                       Foreground="#FFD966" Margin="16,8,0,2"/>
+                            <Button Style="{StaticResource NavButton}"
+                                    Command="{Binding NavigateCommand}" CommandParameter="Kontrola">
+                                <TextBlock Text="🔬  Kontrola" Foreground="White" FontSize="13" FontFamily="Segoe UI"/>
+                            </Button>
+                        </StackPanel>
+
+                        
+                        <StackPanel Visibility="{Binding IsProdavac, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock Text="PRODAJA" FontSize="10" FontWeight="Bold"
+                                       Foreground="#FFD966" Margin="16,8,0,2"/>
+                            <Button Style="{StaticResource NavButton}"
+                                    Command="{Binding NavigateCommand}" CommandParameter="Radnja">
+                                <TextBlock Text="🏪  Radnja" Foreground="White" FontSize="13" FontFamily="Segoe UI"/>
+                            </Button>
+                            <Button Style="{StaticResource NavButton}"
+                                    Command="{Binding NavigateCommand}" CommandParameter="Zahtevi">
+                                <TextBlock Text="📦  Zahtevi" Foreground="White" FontSize="13" FontFamily="Segoe UI"/>
+                            </Button>
+                        </StackPanel>
+
+                        
+                        <StackPanel Visibility="{Binding IsVozac, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock Text="TRANSPORT" FontSize="10" FontWeight="Bold"
+                                       Foreground="#FFD966" Margin="16,8,0,2"/>
+                            <Button Style="{StaticResource NavButton}"
+                                    Command="{Binding NavigateCommand}" CommandParameter="Isporuke">
+                                <TextBlock Text="🚚  Isporuke" Foreground="White" FontSize="13" FontFamily="Segoe UI"/>
+                            </Button>
+                            <Button Style="{StaticResource NavButton}"
+                                    Command="{Binding NavigateCommand}" CommandParameter="Vozila">
+                                <TextBlock Text="🚗  Vozila" Foreground="White" FontSize="13" FontFamily="Segoe UI"/>
+                            </Button>
+                        </StackPanel>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        
+        <ContentPresenter Grid.Column="1" Content="{Binding CurrentView}"/>
+
+    </Grid>
+</Window>

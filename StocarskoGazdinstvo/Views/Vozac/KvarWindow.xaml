@@ -1,0 +1,113 @@
+<Window x:Class="StocarskoGazdinstvo.Views.Vozac.KvarWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Kvar na vozilu"
+        Height="420" Width="460"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#F5F0E8">
+    <Grid Margin="0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        
+        <Border Grid.Row="0" Background="#C0392B" Padding="20,16">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="🔧" FontSize="26" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                <StackPanel>
+                    <TextBlock Text="Kvar na vozilu" FontSize="18" FontWeight="Bold" Foreground="White"/>
+                    <TextBlock x:Name="VoziloNaziv" FontSize="12" Foreground="#FFAAAA"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        
+        <StackPanel Grid.Row="1" Margin="24,20">
+
+            
+            <Border x:Name="PrikazKvara" Background="#FDEDEC" BorderBrush="#E74C3C"
+                    BorderThickness="1" CornerRadius="8" Padding="14,12" Margin="0,0,0,16"
+                    Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock Text="⚠️  Prijavljen kvar:" FontWeight="Bold" FontSize="12"
+                               Foreground="#C0392B" Margin="0,0,0,6"/>
+                    <TextBlock x:Name="KvarOpisText" FontSize="13" Foreground="#3D2800"
+                               TextWrapping="Wrap" LineHeight="20"/>
+                </StackPanel>
+            </Border>
+
+            
+            <Border x:Name="NoviKvarForma" Background="White" BorderBrush="#E8D080"
+                    BorderThickness="1" CornerRadius="8" Padding="14,12">
+                <StackPanel>
+                    <TextBlock Text="OPIS KVARA" FontSize="10" FontWeight="Bold"
+                               Foreground="#888" Margin="0,0,0,8"/>
+                    <TextBox x:Name="KvarOpisTB" Height="80" TextWrapping="Wrap"
+                             AcceptsReturn="True" FontSize="13" Padding="8"
+                             ToolTip="Opišite kvar što detaljnije"/>
+
+                    <TextBlock Text="VRSTA KVARA" FontSize="10" FontWeight="Bold"
+                               Foreground="#888" Margin="0,14,0,8"/>
+                    <ComboBox x:Name="VrstaKvaraCB" Height="34" FontSize="12">
+                        <ComboBoxItem Content="Motor / pogon"/>
+                        <ComboBoxItem Content="Gume / točkovi"/>
+                        <ComboBoxItem Content="Kočnice"/>
+                        <ComboBoxItem Content="Električni sistem"/>
+                        <ComboBoxItem Content="Rashladni sistem"/>
+                        <ComboBoxItem Content="Karoserija / vrata"/>
+                        <ComboBoxItem Content="Ostalo"/>
+                    </ComboBox>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+
+        
+        <Border Grid.Row="2" Background="White" BorderBrush="#E8D080"
+                BorderThickness="0,1,0,0" Padding="20,14">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="8"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" x:Name="StatusInfo"
+                           FontSize="11" Foreground="#888" VerticalAlignment="Center"
+                           TextWrapping="Wrap"/>
+
+                <Button Grid.Column="1" x:Name="BtnPrijavi"
+                        Click="BtnPrijavi_Click" Height="38" Padding="20,0"
+                        Background="#C0392B" BorderThickness="0" Cursor="Hand">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}" CornerRadius="6"
+                                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                    <TextBlock Text="🔧  Prijavi kvar" FontWeight="Bold" Foreground="White" FontSize="13"/>
+                </Button>
+
+                <Button Grid.Column="3" Click="BtnZatvori_Click"
+                        Height="38" Padding="20,0" Background="#F0EAD6"
+                        BorderThickness="0" Cursor="Hand">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}" CornerRadius="6"
+                                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                    <TextBlock Text="Zatvori" Foreground="#3D2800" FontSize="13"/>
+                </Button>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: Segoe UI, sans-serif; background: #f5f0e8; }
+  #map { width:100%; height:100vh; }
+  .leaflet-popup-content-wrapper {
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+  .popup-title {
+    font-weight: bold;
+    font-size: 14px;
+    color: #3d2800;
+    margin-bottom: 8px;
+  }
+  .popup-region {
+    font-size: 11px;
+    color: #777;
+    margin-bottom: 8px;
+  }
+  .grad-list {
+    max-height: 150px;
+    overflow-y: auto;
+    border: 1px solid #e0c870;
+    border-radius: 4px;
+    padding: 4px;
+    margin-bottom: 8px;
+  }
+  .grad-item {
+    padding: 4px 8px;
+    cursor: pointer;
+    border-radius: 3px;
+    font-size: 12px;
+    color: #3d2800;
+  }
+  .grad-item:hover { background: #faeeda; }
+  .grad-item.selected { background: #e6a817; color: #2d2000; font-weight: bold; }
+  .btn-select {
+    width: 100%;
+    padding: 6px;
+    background: #e6a817;
+    color: #2d2000;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .btn-select:hover { background: #b8860b; color: white; }
+  #info-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(61,40,0,0.92);
+    color: #ffd966;
+    padding: 8px 16px;
+    font-size: 12px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  #info-bar span { color: white; }
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+</head>
+<body>
+<div id="map"></div>
+<div id="info-bar">
+  <strong>Oblast:</strong> <span id="sel-oblast">—</span>
+  <strong>Grad:</strong> <span id="sel-grad">—</span>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+var map = L.map('map', {
+  center: [44.0, 21.0],
+  zoom: 7,
+  zoomControl: true,
+  attributionControl: false
+});
+
+// Tile layer - OpenStreetMap
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 12,
+  opacity: 0.4
+}).addTo(map);
+
+// Oblast boje i gradovi
+var oblasti = {
+  "Severnobačka":    { color: "#4CAF50", gradovi: ["Subotica","Palić","Bajmok","Čantavir","Bačka Topola","Mali Iđoš","Kelebija","Tavankut"] },
+  "Zapadnobačka":   { color: "#66BB6A", gradovi: ["Sombor","Apatin","Odžaci","Kula","Vrbas","Bač","Sivac","Sonta"] },
+  "Južnobačka":     { color: "#81C784", gradovi: ["Novi Sad","Bačka Palanka","Bečej","Temerin","Žabalj","Srbobran","Futog","Petrovaradin","Sremska Kamenica"] },
+  "Severnobanatska":{ color: "#FDD835", gradovi: ["Kikinda","Kanjiža","Senta","Ada","Novi Kneževac","Čoka","Mokrin"] },
+  "Srednjobanatska":{ color: "#FFEE58", gradovi: ["Zrenjanin","Žitište","Nova Crnja","Sečanj","Novi Bečej","Plandište","Melenci","Elemir"] },
+  "Južnobanatska":  { color: "#FFF176", gradovi: ["Pančevo","Vršac","Bela Crkva","Alibunar","Opovo","Kovačica","Kovin","Crepaja"] },
+  "Sremska":        { color: "#42A5F5", gradovi: ["Sremska Mitrovica","Ruma","Stara Pazova","Šid","Inđija","Irig","Pećinci","Sremski Karlovci"] },
+  "Beogradska":     { color: "#FF7043", gradovi: ["Beograd Centar","Zemun","Novi Beograd","Voždovac","Rakovica","Čukarica","Palilula","Zvezdara","Grocka","Mladenovac","Obrenovac","Surčin","Barajevo"] },
+  "Mačvanska":      { color: "#AB47BC", gradovi: ["Šabac","Bogatić","Krupanj","Ljubovija","Loznica","Mali Zvornik","Vladimirci"] },
+  "Kolubarska":     { color: "#CE93D8", gradovi: ["Valjevo","Lajkovac","Ljig","Mionica","Osečina","Ub","Lazarevac"] },
+  "Zlatiborska":    { color: "#26A69A", gradovi: ["Užice","Arilje","Bajina Bašta","Čajetina","Kosjerić","Nova Varoš","Priboj","Prijepolje","Sjenica","Zlatibor","Tara","Mokra Gora"] },
+  "Moravička":      { color: "#4DB6AC", gradovi: ["Čačak","Gornji Milanovac","Ivanjica","Lučani"] },
+  "Raška":          { color: "#80CBC4", gradovi: ["Novi Pazar","Ivanjica","Kraljevo","Raška","Tutin","Vrnjačka Banja","Kopaonik","Studenica"] },
+  "Rasinska":       { color: "#A5D6A7", gradovi: ["Kruševac","Aleksandrovac","Brus","Ćićevac","Trstenik","Varvarin","Vrnjačka Banja"] },
+  "Podunavska":     { color: "#F48FB1", gradovi: ["Smederevo","Smederevska Palanka","Velika Plana","Požarevac"] },
+  "Braničevska":    { color: "#F06292", gradovi: ["Požarevac","Veliko Gradište","Golubac","Žabari","Žagubica","Kučevo","Petrovac na Mlavi"] },
+  "Šumadijska":     { color: "#BCAAA4", gradovi: ["Kragujevac","Aranđelovac","Batočina","Knić","Lapovo","Rača","Topola","Orašac"] },
+  "Pomoravska":     { color: "#A1887F", gradovi: ["Jagodina","Ćuprija","Despotovac","Paraćin","Rekovac","Svilajnac"] },
+  "Borska":         { color: "#78909C", gradovi: ["Bor","Kladovo","Majdanpek","Negotin"] },
+  "Zaječarska":     { color: "#90A4AE", gradovi: ["Zaječar","Boljevac","Knjaževac","Sokobanja","Gamzigrad"] },
+  "Nišavska":       { color: "#00BCD4", gradovi: ["Niš","Aleksinac","Doljevac","Gadžin Han","Merošina","Ražanj","Svrljig","Niška Banja"] },
+  "Toplička":       { color: "#4DD0E1", gradovi: ["Prokuplje","Blace","Kuršumlija","Žitorađa"] },
+  "Jablanička":     { color: "#80DEEA", gradovi: ["Leskovac","Bojnik","Crna Trava","Lebane","Medveđa","Vlasotince","Grdelica"] },
+  "Pčinjska":       { color: "#B2EBF2", gradovi: ["Vranje","Bosilegrad","Bujanovac","Preševo","Surdulica","Vladičin Han"] },
+  "Pirotska":       { color: "#E0F7FA", gradovi: ["Pirot","Babušnica","Bela Palanka","Dimitrovgrad","Temska"] },
+  "Kosovska":       { color: "#E0E0E0", gradovi: ["Priština","Prizren","Peć","Mitrovica","Gnjilane","Uroševac"] }
+};
+
+var selectedGrad = null;
+
+function buildPopup(oblastName) {
+  var oblast = oblasti[oblastName];
+  if (!oblast) return "<b>" + oblastName + "</b>";
+  
+  var html = '<div class="popup-title">' + oblastName + '</div>';
+  html += '<div class="grad-list" id="gl-' + oblastName.replace(/[^a-z]/gi,'') + '">';
+  oblast.gradovi.forEach(function(g) {
+    html += '<div class="grad-item" onclick="selectGrad(\'' + oblastName + '\',\'' + g + '\',this)">' + g + '</div>';
+  });
+  html += '</div>';
+  html += '<button class="btn-select" onclick="confirmSelect(\'' + oblastName + '\')">✓ Potvrdi izbor</button>';
+  return html;
+}
+
+function selectGrad(oblast, grad, el) {
+  var list = el.parentElement;
+  list.querySelectorAll('.grad-item').forEach(function(i) { i.classList.remove('selected'); });
+  el.classList.add('selected');
+  selectedGrad = grad;
+  document.getElementById('sel-oblast').textContent = oblast;
+  document.getElementById('sel-grad').textContent = grad;
+}
+
+function confirmSelect(oblast) {
+  if (!selectedGrad) { alert('Izaberi grad iz liste!'); return; }
+  // Send data to WPF via window.external
+  if (window.external && window.external.notify) {
+    window.external.notify(oblast + '|' + selectedGrad);
+  }
+  // Also try via title change (WebBrowser fallback)
+  document.title = 'SEL:' + oblast + '|' + selectedGrad;
+  map.closePopup();
+}
+
+// Učitaj GeoJSON sa granicama opština Srbije
+// Koristimo nominatim/overpass za granice oblasti
+fetch('https://raw.githubusercontent.com/stefanprodan/srbija-drzavne-granice/master/serbia-municipalities.geojson')
+  .then(r => r.json())
+  .then(data => {
+    L.geoJSON(data, {
+      style: function(f) {
+        var obl = f.properties.oblast || f.properties.region || '';
+        var c = oblasti[obl] ? oblasti[obl].color : '#cccccc';
+        return { fillColor: c, weight: 0.8, color: '#555', fillOpacity: 0.7 };
+      },
+      onEachFeature: function(f, layer) {
+        var name = f.properties.name || f.properties.naziv || '';
+        var obl  = f.properties.oblast || f.properties.region || name;
+        layer.on('click', function() {
+          var pop = buildPopup(obl || name);
+          layer.bindPopup(pop, {maxWidth:220}).openPopup();
+        });
+        layer.on('mouseover', function() { layer.setStyle({fillOpacity:0.9,weight:2}); });
+        layer.on('mouseout',  function() { layer.setStyle({fillOpacity:0.7,weight:0.8}); });
+      }
+    }).addTo(map);
+  })
+  .catch(function() {
+    // Fallback - nacrtaj oblasti kao jednostavne markere
+    var coords = {
+      "Severnobačka":[46.1,19.7],"Zapadnobačka":[45.8,19.1],"Južnobačka":[45.3,19.8],
+      "Severnobanatska":[45.9,20.5],"Srednjobanatska":[45.4,20.5],"Južnobanatska":[45.0,20.8],
+      "Sremska":[44.9,19.6],"Beogradska":[44.8,20.4],"Mačvanska":[44.7,19.2],
+      "Kolubarska":[44.3,20.0],"Zlatiborska":[43.6,19.8],"Moravička":[43.9,20.4],
+      "Raška":[43.3,20.5],"Rasinska":[43.6,21.3],"Podunavska":[44.4,21.0],
+      "Braničevska":[44.4,21.6],"Šumadijska":[44.0,20.9],"Pomoravska":[43.8,21.4],
+      "Borska":[44.2,22.1],"Zaječarska":[43.8,22.3],"Nišavska":[43.3,21.9],
+      "Toplička":[43.2,21.6],"Jablanička":[42.9,21.9],"Pčinjska":[42.5,21.8],
+      "Pirotska":[43.1,22.5],"Kosovska":[42.7,21.2]
+    };
+    
+    Object.keys(coords).forEach(function(obl) {
+      var c = oblasti[obl] ? oblasti[obl].color : '#cccccc';
+      var ll = coords[obl];
+      var marker = L.circleMarker([ll[0],ll[1]], {
+        radius: 18, fillColor: c, color: '#555', weight: 1.5, fillOpacity: 0.85
+      });
+      marker.on('click', function() {
+        var pop = buildPopup(obl);
+        marker.bindPopup(pop, {maxWidth:220}).openPopup();
+      });
+      marker.addTo(map);
+      
+      L.tooltip({permanent:true, direction:'center', className:'oblast-label'})
+        .setContent('<span style="font-size:9px;font-weight:bold;color:#2d2000">' + obl + '</span>')
+        .setLatLng([ll[0],ll[1]])
+        .addTo(map);
+    });
+  });
+</script>
+</body>
+</html>

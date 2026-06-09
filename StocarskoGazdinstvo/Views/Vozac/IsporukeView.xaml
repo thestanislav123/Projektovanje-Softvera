@@ -1,0 +1,141 @@
+<UserControl x:Class="StocarskoGazdinstvo.Views.Vozac.IsporukeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource BackgroundBrush}">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        
+        <TextBlock Grid.Row="0" Text="🚚  Isporuke" FontSize="22" FontWeight="Bold"
+                   Foreground="#3D2800" Margin="0,0,0,14"/>
+
+        
+        <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,0,0,12">
+            <DataGrid ItemsSource="{Binding Isporuke}"
+                      SelectedItem="{Binding Selected}"
+                      MouseDoubleClick="Isporuka_DoubleClick"
+                      EnableRowVirtualization="True"
+                      ScrollViewer.HorizontalScrollBarVisibility="Visible"
+                      ScrollViewer.VerticalScrollBarVisibility="Auto">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Datum"    Binding="{Binding PlaniraniDatum, StringFormat=dd.MM.yyyy}" Width="95"/>
+                    <DataGridTextColumn Header="Primalac" Binding="{Binding NazivPrimaoca}" Width="*"/>
+                    <DataGridTextColumn Header="Adresa"   Binding="{Binding Adresa}"        Width="*"/>
+                    <DataGridTextColumn Header="Vozilo"   Binding="{Binding VoziloOznaka}"  Width="110"/>
+                    <DataGridTextColumn Header="Status"   Binding="{Binding Status}"        Width="110"/>
+                </DataGrid.Columns>
+                <DataGrid.RowStyle>
+                    <Style TargetType="DataGridRow">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Status}" Value="Isporucena">
+                                <Setter Property="Background" Value="#EAF7EF"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Status}" Value="UToku">
+                                <Setter Property="Background" Value="#E3F2FD"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Status}" Value="Planirana">
+                                <Setter Property="Background" Value="#FFF8E1"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </DataGrid.RowStyle>
+            </DataGrid>
+        </Border>
+
+        
+        <Border Grid.Row="2" Style="{StaticResource Card}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                
+                <Border Grid.Column="0" Background="#F0EAD6" CornerRadius="6"
+                        Padding="14,10" Margin="0,0,16,0">
+                    <StackPanel>
+                        <TextBlock Text="Proveri pre potvrde:" FontWeight="SemiBold"
+                                   FontSize="12" Foreground="#3D2800" Margin="0,0,0,6"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,2">
+                            <CheckBox Content="Sva roba istovarena"   FontSize="11" Margin="0,0,16,0"/>
+                            <CheckBox Content="Primalac potpisao"     FontSize="11" Margin="0,0,16,0"/>
+                            <CheckBox Content="Roba ispravna"         FontSize="11"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0"
+                            Visibility="{Binding SelectedNotNull, Converter={StaticResource BoolToVisibility}}">
+                    <TextBlock Text="Izabrana isporuka:" FontSize="10" Foreground="#888"/>
+                    <TextBlock Text="{Binding Selected.NazivPrimaoca}" FontWeight="Bold"
+                               FontSize="13" Foreground="#3D2800"/>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Status: " FontSize="11" Foreground="#777"/>
+                        <TextBlock Text="{Binding Selected.Status}" FontSize="11"
+                                   FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}"/>
+                    </StackPanel>
+                </StackPanel>
+                <TextBlock Grid.Column="1" Text="Izaberi isporuku iz tabele"
+                           FontSize="11" Foreground="#AAA" VerticalAlignment="Center"
+                           Visibility="{Binding SelectedNotNull, Converter={StaticResource InverseBoolToVisibility}}"/>
+
+                
+                <Button Grid.Column="2" Height="42" Padding="24,0" Margin="0,0,8,0"
+                        Command="{Binding PotvrdtiCommand}"
+                        IsEnabled="{Binding MozePotvrdititi}"
+                        Background="#E6A817" BorderThickness="0" Cursor="Hand">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}" CornerRadius="6"
+                                    Padding="{TemplateBinding Padding}" Opacity="{TemplateBinding Opacity}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Style.Triggers>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="Opacity" Value="0.4"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                    <TextBlock Text="✅  Potvrdi dostavu" FontWeight="Bold"
+                               Foreground="#2D2000" FontSize="13"/>
+                </Button>
+
+                
+                <Border Grid.Column="3" Background="#F5F5F5" CornerRadius="6" Padding="12,8">
+                    <StackPanel>
+                        <TextBlock Text="Legenda:" FontSize="10" FontWeight="Bold"
+                                   Foreground="#555" Margin="0,0,0,4"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,2">
+                            <Border Width="10" Height="10" Background="#FFF8E1" BorderBrush="#CCC"
+                                    BorderThickness="1" CornerRadius="2" Margin="0,0,5,0"/>
+                            <TextBlock Text="Planirana" FontSize="10" Foreground="#555"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,2">
+                            <Border Width="10" Height="10" Background="#E3F2FD" BorderBrush="#CCC"
+                                    BorderThickness="1" CornerRadius="2" Margin="0,0,5,0"/>
+                            <TextBlock Text="U toku" FontSize="10" Foreground="#555"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,2">
+                            <Border Width="10" Height="10" Background="#EAF7EF" BorderBrush="#CCC"
+                                    BorderThickness="1" CornerRadius="2" Margin="0,0,5,0"/>
+                            <TextBlock Text="Isporučena" FontSize="10" Foreground="#555"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

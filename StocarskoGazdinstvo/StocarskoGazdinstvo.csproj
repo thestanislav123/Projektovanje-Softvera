@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>StocarskoGazdinstvo</AssemblyName>
+    <RootNamespace>StocarskoGazdinstvo</RootNamespace>
+    <ApplicationIcon>Resources\logo.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Resources\logo.png" />
+    <Resource Include="Resources\logo.ico" />
+    <Resource Include="Resources\med.png" />
+    <Resource Include="Resources\propolis.png" />
+    <Resource Include="Resources\vosak.png" />
+    <Resource Include="Resources\vw.png" />
+    <Resource Include="Resources\fiat.png" />
+    <Resource Include="Resources\vw_real.png" />
+    <Resource Include="Resources\fiat_real.jpg" />
+    <Resource Include="Resources\p_bagremov_950.png" />
+    <Resource Include="Resources\p_bagremov_500.png" />
+    <Resource Include="Resources\p_lipov_950.png" />
+    <Resource Include="Resources\p_lipov_500.png" />
+    <Resource Include="Resources\p_livadski_950.png" />
+    <Resource Include="Resources\p_livadski_500.png" />
+    <Resource Include="Resources\p_uljane_950.png" />
+    <Resource Include="Resources\p_uljane_500.png" />
+    <Resource Include="Resources\p_sacem_950.png" />
+    <Resource Include="Resources\p_bombone_prop.png" />
+    <Resource Include="Resources\p_bombone_med.png" />
+    <Resource Include="Resources\p_karamele.png" />
+    <Resource Include="Resources\p_propolis_kapi.png" />
+    <Resource Include="Resources\p_polen_200.png" />
+    <Resource Include="Resources\p_polen_100.png" />
+    <Resource Include="Resources\p_perga_10.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Resources\mapa.html">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.0" />
+  </ItemGroup>
+</Project>

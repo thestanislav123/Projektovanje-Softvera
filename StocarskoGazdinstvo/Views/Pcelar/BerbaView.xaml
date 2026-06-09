@@ -1,0 +1,222 @@
+<UserControl x:Class="StocarskoGazdinstvo.Views.Pcelar.BerbaView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource BackgroundBrush}">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="🍯  Berba meda"
+                   FontSize="22" FontWeight="Bold" Foreground="#3D2800" Margin="0,0,0,12"/>
+
+        
+        <Grid Grid.Row="1" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Margin="0,0,6,0" CornerRadius="8" Background="#4A3000" Padding="14,10">
+                <StackPanel>
+                    <TextBlock Text="UKUPNO UBRANO" FontSize="9" FontWeight="Bold" Foreground="#FFD966"/>
+                    <TextBlock Text="{Binding UkupnoKg, StringFormat={}{0:N1} kg}"
+                               FontSize="20" FontWeight="Bold" Foreground="White" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="1" Margin="0,0,6,0" CornerRadius="8" Background="#3D2800" Padding="14,10">
+                <StackPanel>
+                    <TextBlock Text="AKTIVNIH KOŠNICA" FontSize="9" FontWeight="Bold" Foreground="#FFD966"/>
+                    <TextBlock Text="{Binding BrojAktivnih}"
+                               FontSize="20" FontWeight="Bold" Foreground="White" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="2" CornerRadius="8" Background="#2C1A00" Padding="14,10">
+                <StackPanel>
+                    <TextBlock Text="BERBI OVOG MESECA" FontSize="9" FontWeight="Bold" Foreground="#FFD966"/>
+                    <TextBlock Text="{Binding BerbaMesec}"
+                               FontSize="20" FontWeight="Bold" Foreground="White" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="300"/>
+            </Grid.ColumnDefinitions>
+
+            
+            <Grid Grid.Column="0" Margin="0,0,10,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="8"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                
+                <Border Grid.Row="0" Style="{StaticResource Card}" Padding="14">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Text="🏠  Stanje meda po košnicama"
+                                   FontSize="13" FontWeight="Bold" Foreground="#3D2800" Margin="0,0,0,10"/>
+                        <DataGrid Grid.Row="1"
+                                  ItemsSource="{Binding StanjeKosnica}"
+                                  SelectedItem="{Binding SelectedKosnica}"
+                                  ScrollViewer.HorizontalScrollBarVisibility="Visible"
+                                  ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                  EnableRowVirtualization="True"
+                                  RowBackground="#FFFDE7" AlternatingRowBackground="#FFF8E1">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Košnica"    Binding="{Binding Oznaka}"          Width="70"/>
+                                <DataGridTextColumn Header="Lokacija"   Binding="{Binding Lokacija}"        Width="100"/>
+                                <DataGridTextColumn Header="Vrsta meda" Binding="{Binding VrstaMeda}"       Width="100"/>
+                                <DataGridTextColumn Header="Kol. (kg)"  Binding="{Binding KolicinaMedaKg, StringFormat=N1}" Width="75"/>
+                                <DataGridTextColumn Header="Status"     Binding="{Binding Status}"          Width="80"/>
+                                <DataGridTextColumn Header="Posl. berba" Binding="{Binding Poslednjaberba, StringFormat=dd.MM.yyyy}" Width="90"/>
+                                
+                                <DataGridTemplateColumn Header="Akcija" Width="200">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal" Margin="2">
+                                                
+                                                <Button Margin="0,0,4,0" Padding="7,3"
+                                                        Cursor="Hand" FontSize="10" FontWeight="Bold"
+                                                        BorderThickness="0"
+                                                        Command="{Binding DataContext.PosaljiTehnologuCommand,
+                                                                  RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        CommandParameter="{Binding}"
+                                                        ToolTip="Pošalji meda tehnologu na testiranje">
+                                                    <Button.Template>
+                                                        <ControlTemplate TargetType="Button">
+                                                            <Border Background="#E6A817" CornerRadius="4"
+                                                                    Padding="{TemplateBinding Padding}">
+                                                                <ContentPresenter HorizontalAlignment="Center"/>
+                                                            </Border>
+                                                        </ControlTemplate>
+                                                    </Button.Template>
+                                                    <TextBlock Text="🧪 Pošalji" Foreground="#2D2000"/>
+                                                </Button>
+                                                
+                                                <Button Padding="7,3" Cursor="Hand"
+                                                        FontSize="10" FontWeight="Bold"
+                                                        BorderThickness="0"
+                                                        Command="{Binding DataContext.PovuciOdTehnologaCommand,
+                                                                  RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        CommandParameter="{Binding}"
+                                                        ToolTip="Povuci zahtev od tehnologa">
+                                                    <Button.Template>
+                                                        <ControlTemplate TargetType="Button">
+                                                            <Border Background="#E74C3C" CornerRadius="4"
+                                                                    Padding="{TemplateBinding Padding}">
+                                                                <ContentPresenter HorizontalAlignment="Center"/>
+                                                            </Border>
+                                                        </ControlTemplate>
+                                                    </Button.Template>
+                                                    <TextBlock Text="↩ Povuci" Foreground="White"/>
+                                                </Button>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                            <DataGrid.RowStyle>
+                                <Style TargetType="DataGridRow">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Status}" Value="Aktivna">
+                                            <Setter Property="Background" Value="#EAF7EF"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Status}" Value="Bolesna">
+                                            <Setter Property="Background" Value="#FDEDEC"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGrid.RowStyle>
+                        </DataGrid>
+                    </Grid>
+                </Border>
+
+                
+                <Border Grid.Row="2" Style="{StaticResource Card}" Padding="14">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Text="📋  Istorija berbi"
+                                   FontSize="13" FontWeight="Bold" Foreground="#3D2800" Margin="0,0,0,10"/>
+                        <DataGrid Grid.Row="1"
+                                  ItemsSource="{Binding Berbe}"
+                                  ScrollViewer.HorizontalScrollBarVisibility="Visible"
+                                  ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                  EnableRowVirtualization="True">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Datum"      Binding="{Binding DatumBerbe, StringFormat=dd.MM.yyyy}" Width="90"/>
+                                <DataGridTextColumn Header="Košnica"    Binding="{Binding KosnicaOznaka}" Width="75"/>
+                                <DataGridTextColumn Header="Vrsta meda" Binding="{Binding TipMeda}"      Width="120"/>
+                                <DataGridTextColumn Header="Kol. (kg)"  Binding="{Binding KolicinaKg, StringFormat=N1}" Width="80"/>
+                                <DataGridTextColumn Header="Napomena"   Binding="{Binding Napomena}"     Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            
+            <Border Grid.Column="1" Style="{StaticResource Card}" VerticalAlignment="Top">
+                <StackPanel>
+                    <Border Background="{StaticResource PrimaryBrush}" CornerRadius="6"
+                            Padding="12,8" Margin="0,0,0,14">
+                        <TextBlock Text="🍯  Nova berba" FontSize="14" FontWeight="Bold" Foreground="#2D2000"/>
+                    </Border>
+
+                    <TextBlock Text="KOŠNICA" Style="{StaticResource FormLabel}"/>
+                    <ComboBox ItemsSource="{Binding Kosnice}"
+                              SelectedItem="{Binding IzabranaKosnica}"
+                              DisplayMemberPath="Oznaka"
+                              Height="34" Margin="0,0,0,10"/>
+
+                    <TextBlock Text="VRSTA MEDA" Style="{StaticResource FormLabel}"/>
+                    <ComboBox Height="34" Margin="0,0,0,10" IsEditable="True"
+                              Text="{Binding TipMeda, UpdateSourceTrigger=PropertyChanged}">
+                        <ComboBoxItem Content="Bagremov"/>
+                        <ComboBoxItem Content="Lipov"/>
+                        <ComboBoxItem Content="Livadski"/>
+                        <ComboBoxItem Content="Med uljane repice"/>
+                        <ComboBoxItem Content="Med sa saćem"/>
+                        <ComboBoxItem Content="Mešani"/>
+                    </ComboBox>
+
+                    <TextBlock Text="KOLIČINA (kg)" Style="{StaticResource FormLabel}"/>
+                    <TextBox Text="{Binding KolicinaStr, UpdateSourceTrigger=PropertyChanged}"
+                             Height="34" Margin="0,0,0,10"
+                             ToolTip="Unesite broj npr. 12.5 ili 12,5"/>
+
+                    <TextBlock Text="DATUM BERBE" Style="{StaticResource FormLabel}"/>
+                    <DatePicker SelectedDate="{Binding Datum}" Height="34" Margin="0,0,0,10"/>
+
+                    <TextBlock Text="NAPOMENA" Style="{StaticResource FormLabel}"/>
+                    <TextBox Text="{Binding Napomena, UpdateSourceTrigger=PropertyChanged}"
+                             Height="52" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,0,0,10"/>
+
+                    <Border Background="#FDEDEC" CornerRadius="5" Padding="8,6" Margin="0,0,0,10"
+                            Visibility="{Binding Greska, Converter={StaticResource StringToVisibility}}">
+                        <TextBlock Text="{Binding Greska}" Foreground="{StaticResource DangerBrush}"
+                                   FontSize="11" TextWrapping="Wrap"/>
+                    </Border>
+
+                    <Button Style="{StaticResource PrimaryButton}" Height="38"
+                            Command="{Binding DodajCommand}">
+                        <TextBlock Text="🍯  Evidentiraj berbu" Foreground="#2D2000" FontWeight="Bold"/>
+                    </Button>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <polygon points="100,10 178,55 178,145 100,190 22,145 22,55" fill="#F4A261" stroke="#E08040" stroke-width="3"/>
+  <polygon points="100,28 162,63 162,137 100,172 38,137 38,63" fill="#FFF3E0" opacity="0.4"/>
+  <ellipse cx="100" cy="100" rx="22" ry="30" fill="#F9C74F" stroke="#333" stroke-width="2"/>
+  <rect x="79" y="90" width="42" height="8" rx="4" fill="#333" opacity="0.8"/>
+  <rect x="79" y="103" width="42" height="8" rx="4" fill="#333" opacity="0.8"/>
+  <rect x="79" y="116" width="42" height="8" rx="4" fill="#333" opacity="0.8"/>
+  <circle cx="100" cy="68" r="14" fill="#F9C74F" stroke="#333" stroke-width="2"/>
+  <line x1="94" y1="56" x2="82" y2="41" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+  <line x1="106" y1="56" x2="118" y2="41" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="82" cy="40" r="3" fill="#333"/>
+  <circle cx="118" cy="40" r="3" fill="#333"/>
+  <ellipse cx="68" cy="83" rx="18" ry="10" fill="white" stroke="#bbb" stroke-width="1.5" opacity="0.85" transform="rotate(-20,68,83)"/>
+  <ellipse cx="132" cy="83" rx="18" ry="10" fill="white" stroke="#bbb" stroke-width="1.5" opacity="0.85" transform="rotate(20,132,83)"/>
+  <ellipse cx="72" cy="97" rx="13" ry="8" fill="white" stroke="#bbb" stroke-width="1.5" opacity="0.75" transform="rotate(-15,72,97)"/>
+  <ellipse cx="128" cy="97" rx="13" ry="8" fill="white" stroke="#bbb" stroke-width="1.5" opacity="0.75" transform="rotate(15,128,97)"/>
+  <circle cx="94" cy="66" r="3" fill="#333"/>
+  <circle cx="106" cy="66" r="3" fill="#333"/>
+  <path d="M94 75 Q100 80 106 75" stroke="#333" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <polygon points="100,130 96,143 104,143" fill="#E08040"/>
+  <circle cx="65" cy="163" r="5" fill="#F9C74F" opacity="0.9"/>
+  <circle cx="100" cy="169" r="6" fill="#F4A261" opacity="0.9"/>
+  <circle cx="135" cy="163" r="5" fill="#F9C74F" opacity="0.9"/>
+</svg>

@@ -1,0 +1,129 @@
+<UserControl x:Class="StocarskoGazdinstvo.Views.Pcelar.KosniceView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource BackgroundBrush}">
+        <StackPanel Margin="20">
+
+            
+            <TextBlock Text="🏠  Upravljanje košnicama"
+                       FontSize="22" FontWeight="Bold" Foreground="#3D2800" Margin="0,0,0,14"/>
+
+            
+            <Border Style="{StaticResource Card}" Margin="0,0,0,12" Height="220">
+                <DataGrid ItemsSource="{Binding Kosnice}"
+                          SelectedItem="{Binding SelectedKosnica}"
+                                                    EnableRowVirtualization="True"
+                          EnableColumnVirtualization="False"
+                          ScrollViewer.HorizontalScrollBarVisibility="Visible"
+                          ScrollViewer.VerticalScrollBarVisibility="Auto">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Oznaka"    Binding="{Binding Oznaka}"   Width="80"/>
+                        <DataGridTextColumn Header="Status"    Binding="{Binding Status}"   Width="100"/>
+                        <DataGridTextColumn Header="Lokacija"  Binding="{Binding Lokacija}" Width="160"/>
+                        <DataGridTextColumn Header="Zdravlje"  Binding="{Binding ZdravstvenoStanje}" Width="140"/>
+                        <DataGridCheckBoxColumn Header="Pčele" Binding="{Binding PrisustvoPcela}" Width="60"/>
+                        <DataGridTextColumn Header="Dodata"    Binding="{Binding DatumDodavanja, StringFormat=dd.MM.yyyy}" Width="90"/>
+                        <DataGridTextColumn Header="Napomena"  Binding="{Binding Napomena}" Width="150"/>
+                    </DataGrid.Columns>
+                    <DataGrid.RowStyle>
+                        <Style TargetType="DataGridRow">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Status}" Value="Bolesna">
+                                    <Setter Property="Background" Value="#FDF5F5"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Status}" Value="Neaktivna">
+                                    <Setter Property="Background" Value="#F5F5F5"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.RowStyle>
+                </DataGrid>
+            </Border>
+
+            
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                <Button Style="{StaticResource AccentButton}" Height="36" Margin="0,0,8,0"
+                        Padding="16,0" Command="{Binding DodajCommand}">
+                    <TextBlock Text="{Binding DugmeText}" Foreground="White" FontWeight="Bold"/>
+                </Button>
+                <Button Style="{StaticResource DangerButton}" Height="36" Margin="0,0,8,0"
+                        Padding="16,0" Command="{Binding ObrisiCommand}">
+                    <TextBlock Text="🗑  Obriši izabranu" Foreground="White" FontWeight="Bold"/>
+                </Button>
+                <Button Height="36" Background="Transparent" BorderThickness="1"
+                        BorderBrush="#CCC" Padding="16,0" Command="{Binding OdustaniCommand}">
+                    <TextBlock Text="↩  Odustani" Foreground="#555" FontSize="12"/>
+                </Button>
+            </StackPanel>
+
+            
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    
+                    <Border Background="{StaticResource PrimaryBrush}" CornerRadius="6"
+                            Padding="12,8" Margin="0,0,0,16">
+                        <TextBlock Text="{Binding DugmeText}" FontSize="14" FontWeight="Bold"
+                                   Foreground="#2D2000"/>
+                    </Border>
+
+                    
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="180"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                            <TextBlock Text="OZNAKA KOŠNICE" Style="{StaticResource FormLabel}"/>
+                            <TextBox Text="{Binding Oznaka, UpdateSourceTrigger=PropertyChanged}" Height="36"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                            <TextBlock Text="LOKACIJA" Style="{StaticResource FormLabel}"/>
+                            <TextBox Text="{Binding Lokacija, UpdateSourceTrigger=PropertyChanged}" Height="36"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="STATUS" Style="{StaticResource FormLabel}"/>
+                            <ComboBox ItemsSource="{Binding StatusList}"
+                                      SelectedItem="{Binding Status}" Height="36"/>
+                        </StackPanel>
+                    </Grid>
+
+                    
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="140"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                            <TextBlock Text="ZDRAVSTVENO STANJE" Style="{StaticResource FormLabel}"/>
+                            <TextBox Text="{Binding Zdravlje, UpdateSourceTrigger=PropertyChanged}" Height="36"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Margin="0,0,12,0" VerticalAlignment="Center">
+                            <CheckBox Content="Prisutne pčele" IsChecked="{Binding PrisustvoPcela}"
+                                      FontFamily="Segoe UI" FontSize="13" Margin="0,20,0,0"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="NAPOMENA" Style="{StaticResource FormLabel}"/>
+                            <TextBox Text="{Binding Napomena, UpdateSourceTrigger=PropertyChanged}" Height="36"/>
+                        </StackPanel>
+                    </Grid>
+
+                    
+                    <Border Background="#FDEDEC" CornerRadius="5" Padding="8,6" Margin="0,0,0,10"
+                            Visibility="{Binding Greska, Converter={StaticResource StringToVisibility}}">
+                        <TextBlock Text="{Binding Greska}" Foreground="{StaticResource DangerBrush}"
+                                   FontSize="11" TextWrapping="Wrap"/>
+                    </Border>
+
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+</UserControl>

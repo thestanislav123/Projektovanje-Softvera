@@ -1,0 +1,120 @@
+<Window x:Class="StocarskoGazdinstvo.Views.Admin.RacunWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Račun" Height="480" Width="340"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#F5F0E8">
+
+    <Border Margin="16" Background="White" CornerRadius="4">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="12" ShadowDepth="2" Opacity="0.15" Color="Black"/>
+        </Border.Effect>
+        <StackPanel>
+
+            
+            <Border Background="#3D2800" Padding="20,18">
+                <StackPanel HorizontalAlignment="Center">
+                    <TextBlock Text="🐝" FontSize="28" HorizontalAlignment="Center"/>
+                    <TextBlock Text="STOČARSKO GAZDINSTVO" FontSize="13" FontWeight="Bold"
+                               Foreground="White" HorizontalAlignment="Center" Margin="0,6,0,2"/>
+                    <TextBlock Text="Digitalni račun" FontSize="10"
+                               Foreground="#D4A84B" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            
+            <TextBlock Text="- - - - - - - - - - - - - - - - - - - - - - - - - - -"
+                       FontSize="11" Foreground="#CCC" Margin="10,8" TextWrapping="Wrap"/>
+
+            
+            <StackPanel Margin="20,0">
+
+                <Grid Margin="0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Broj računa:" Foreground="#777" FontSize="11"/>
+                    <TextBlock Grid.Column="1" x:Name="BrojRacuna" FontSize="11" FontWeight="Bold"/>
+                </Grid>
+
+                <Grid Margin="0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Datum:" Foreground="#777" FontSize="11"/>
+                    <TextBlock Grid.Column="1" x:Name="DatumText" FontSize="11" FontWeight="Bold"/>
+                </Grid>
+
+                <Grid Margin="0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Kategorija:" Foreground="#777" FontSize="11"/>
+                    <TextBlock Grid.Column="1" x:Name="KategorijaText" FontSize="11" FontWeight="Bold"/>
+                </Grid>
+
+                <Grid Margin="0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Vrsta:" Foreground="#777" FontSize="11"/>
+                    <TextBlock Grid.Column="1" x:Name="VrstaText" FontSize="11" FontWeight="Bold"/>
+                </Grid>
+
+            </StackPanel>
+
+            
+            <TextBlock Text="- - - - - - - - - - - - - - - - - - - - - - - - - - -"
+                       FontSize="11" Foreground="#CCC" Margin="10,8" TextWrapping="Wrap"/>
+
+            
+            <StackPanel Margin="20,0,20,0">
+                <TextBlock Text="OPIS TRANSAKCIJE" FontSize="10" FontWeight="Bold"
+                           Foreground="#777" Margin="0,0,0,6"/>
+                <TextBlock x:Name="OpisText" FontSize="13" TextWrapping="Wrap"
+                           Foreground="#1A1A1A" LineHeight="20"/>
+            </StackPanel>
+
+            
+            <TextBlock Text="- - - - - - - - - - - - - - - - - - - - - - - - - - -"
+                       FontSize="11" Foreground="#CCC" Margin="10,8" TextWrapping="Wrap"/>
+
+            
+            <Border Margin="20,0,20,8" Padding="12,10" CornerRadius="6"
+                    x:Name="IznosBorder">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="UKUPNO:" FontSize="14" FontWeight="Bold"
+                               Foreground="White" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="1" x:Name="IznosText"
+                               FontSize="20" FontWeight="Bold" Foreground="White"/>
+                </Grid>
+            </Border>
+
+            
+            <TextBlock Text="- - - - - - - - - - - - - - - - - - - - - - - - - - -"
+                       FontSize="11" Foreground="#CCC" Margin="10,0,10,8" TextWrapping="Wrap"/>
+
+            
+            <TextBlock Text="Hvala na saradnji! 🐝" FontSize="11"
+                       Foreground="#999" HorizontalAlignment="Center" Margin="0,0,0,4"/>
+            <TextBlock x:Name="FooterDatum" FontSize="9"
+                       Foreground="#BBB" HorizontalAlignment="Center" Margin="0,0,0,12"/>
+
+            
+            <Button Content="Zatvori" Margin="20,0,20,16" Height="36"
+                    Click="Zatvori_Click"
+                    Style="{StaticResource PrimaryButton}">
+            </Button>
+
+        </StackPanel>
+    </Border>
+</Window>
